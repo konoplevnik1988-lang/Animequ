@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090812">
+<title>ANIMEQU — Anime & Movies</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090812;color:white;font-family:Arial,sans-serif}
+header{padding:22px 18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:900;color:#a78bfa}
+.logo span{color:white}
+nav{display:flex;gap:20px;color:#aaa;font-size:13px}
+.hero{margin:8px 15px;padding:35px 20px 30px;border-radius:20px;min-height:290px;background:linear-gradient(90deg,#21133d,#542b70 60%,#171020);display:flex;flex-direction:column;justify-content:end;overflow:hidden}
+.tag{color:#c4b5fd;font-size:12px;letter-spacing:2px}
+.hero h1{font-size:36px;margin:12px 0}
+.hero p{font-size:13px;color:#ddd;line-height:1.6;max-width:290px}
+.btn{background:#8b5cf6;color:white;border:0;border-radius:9px;padding:13px 22px;font-weight:bold;margin-top:12px;width:max-content}
+section{padding:22px 15px}
+.heading{display:flex;justify-content:space-between;align-items:center}
+h2{font-size:19px}
+.heading small{color:#a78bfa}
+.filters{display:flex;gap:9px;overflow:auto;padding-bottom:12px}
+.filter{border:1px solid #343044;background:#171522;color:#ddd;border-radius:20px;padding:9px 15px;white-space:nowrap}
+.filter.active{background:#8b5cf6;color:white}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.anime{min-width:0}
+.poster{height:190px;border-radius:12px;display:flex;align-items:end;padding:12px;background:linear-gradient(145deg,#39235d,#9b4c85);position:relative;overflow:hidden}
+.poster:before{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:#ffffff20;top:15px;right:-20px}
+.poster b{font-size:19px;position:relative;text-shadow:0 2px 8px #000}
+.p2{background:linear-gradient(145deg,#163d59,#2d8d9b)}
+.p3{background:linear-gradient(145deg,#542121,#d16a39)}
+.p4{background:linear-gradient(145deg,#183c2b,#6b9b59)}
+.p5{background:linear-gradient(145deg,#22224e,#6565b8)}
+.p6{background:linear-gradient(145deg,#493017,#bd8b42)}
+.info{padding:9px 2px}
+.info b{font-size:14px}
+.info p{font-size:11px;color:#999;margin:6px 0}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#151321f5;border-top:1px solid #302b3d;display:flex;justify-content:space-around;padding:14px 5px calc(14px + env(safe-area-inset-bottom));z-index:5}
+.bottom a{color:#aaa;text-decoration:none;font-size:12px;text-align:center}
+.bottom a.active{color:#a78bfa}
+input{width:100%;padding:13px;background:#191724;border:1px solid #343044;border-radius:10px;color:white;font-size:15px}
+main{padding-bottom:90px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ANIME<span>QU</span></div>
+<nav><span>Главная</span><span>Аниме</span><span>Фильмы</span></nav>
+</header>
+
+<main>
+<div class="hero">
+<div class="tag">ANIMEQU ORIGINAL</div>
+<h1>Твой мир аниме</h1>
+<p>Открывай новые истории, находи любимых персонажей и создавай свою коллекцию.</p>
+<button class="btn" onclick="document.getElementById('catalog').scrollIntoView()">Смотреть каталог →</button>
+</div>
+
+<section>
+<div class="heading"><h2>Поиск</h2></div>
+<input id="search" placeholder="Название аниме или фильма..." oninput="render()">
+</section>
+
+<section id="catalog">
+<div class="heading"><h2>Популярное</h2><small>ANIMEQU</small></div>
+<div class="filters">
+<button class="filter active" onclick="setFilter('Все',this)">Все</button>
+<button class="filter" onclick="setFilter('Аниме',this)">Аниме</button>
+<button class="filter" onclick="setFilter('Фильмы',this)">Фильмы</button>
+</div>
+<div class="grid" id="grid"></div>
+</section>
+</main>
+
+<div class="bottom">
+<a class="active" href="#">⌂<br>Главная</a>
+<a href="#catalog">▦<br>Каталог</a>
+<a href="#search">⌕<br>Поиск</a>
+<a href="#catalog">♡<br>Избранное</a>
+</div>
+
+<script>
+const items=[
+{name:"Demon Slayer",type:"Аниме",genre:"Экшен • Фэнтези",cls:""},
+{name:"Jujutsu Kaisen",type:"Аниме",genre:"Экшен • Мистика",cls:"p2"},
+{name:"Your Name",type:"Фильмы",genre:"Романтика • Драма",cls:"p3"},
+{name:"Spy x Family",type:"Аниме",genre:"Комедия • Семейное",cls:"p4"},
+{name:"Solo Leveling",type:"Аниме",genre:"Экшен • Фэнтези",cls:"p5"},
+{name:"Suzume",type:"Фильмы",genre:"Приключения • Драма",cls:"p6"}
+];
+let filter="Все";
+function setFilter(value,el){
+filter=value;
+document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+el.classList.add("active");
+render();
+}
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=items.filter(x=>(filter==="Все"||x.type===filter)&&x.name.toLowerCase().includes(q));
+document.getElementById("grid").innerHTML=list.map(x=>`
+<div class="anime">
+<div class="poster ${x.cls}"><b>${x.name}</b></div>
+<div class="info"><b>${x.name}</b><p>${x.genre}</p></div>
+</div>`).join("")||"<p>Ничего не найдено</p>";
+}
+render();
+</script>
+</body>
+</html>
